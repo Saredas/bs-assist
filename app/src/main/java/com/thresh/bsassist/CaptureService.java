@@ -129,6 +129,7 @@ public int onStartCommand(Intent intent, int flags, int startId) {
         int dw = Math.max(1, screenW / 2);
         int dh = Math.max(1, screenH / 2);
         imageReader = ImageReader.newInstance(dw, dh, PixelFormat.RGBA_8888, 2);
+        projection.registerCallback(new MediaProjection.Callback() {}, null);
         virtualDisplay = projection.createVirtualDisplay(
                 "bsassist", screenW, screenH, dm.densityDpi,
                 DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
