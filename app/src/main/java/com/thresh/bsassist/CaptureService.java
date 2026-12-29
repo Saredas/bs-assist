@@ -67,26 +67,27 @@ public class CaptureService extends Service {
     }
 
     @Override
-    public int onStartCommand(Intent intent, int flags, int startId) {
-        if (intent == null) return START_NOT_STICKY;
+public int onStartCommand(Intent intent, int flags, int startId) {
+    startForegroundNotice();
 
-        if (ACTION_STOP.equals(intent.getAction())) {
-            stopSelf();
-            return START_NOT_STICKY;
-        }
+    if (intent == null) return START_NOT_STICKY;
 
-        int code = intent.getIntExtra("code", -1);
-        Intent data = intent.getParcelableExtra("data");
-        if (code == -1 || data == null) {
-            stopSelf();
-            return START_NOT_STICKY;
-        }
-
-        startForegroundNotice();
-        startCapture(code, data);
-        addOverlay();
+    if (ACTION_STOP.equals(intent.getAction())) {
+        stopSelf();
         return START_NOT_STICKY;
     }
+
+    int code = intent.getIntExtra("code", -1);
+    Intent data = intent.getParcelableExtra("data");
+    if (code == -1 || data == null) {
+        stopSelf();
+        return START_NOT_STICKY;
+    }
+
+    startCapture(code, data);
+    addOverlay();
+    return START_NOT_STICKY;
+}
 
     private void startForegroundNotice() {
         String channelId = "bsassist";
