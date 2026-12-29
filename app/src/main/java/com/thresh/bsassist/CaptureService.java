@@ -79,7 +79,7 @@ public int onStartCommand(Intent intent, int flags, int startId) {
 
     int code = intent.getIntExtra("code", -1);
     Intent data = intent.getParcelableExtra("data");
-    if (code == -1 || data == null) {
+    if (data == null) {
         stopSelf();
         return START_NOT_STICKY;
     }
